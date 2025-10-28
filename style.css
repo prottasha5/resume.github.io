@@ -1,0 +1,155 @@
+/* Unique Purple Design (v1.04) — works with your existing HTML */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+:root{
+  --bg:#0b0616;          /* deep purple night */
+  --bg-2:#120a26;        /* darker panel */
+  --card:rgba(30,22,56,.6);
+  --text:#f6f3ff;
+  --muted:#cdbff5;
+  --primary:#a78bfa;     /* lavender */
+  --accent:#c084fc;      /* soft purple */
+  --neon:#9b5cf6;        /* neon accent */
+  --line:rgba(255,255,255,.10);
+  --max:1140px;
+}
+
+/* ===== Base & Layout ===== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.65 "Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:auto;padding:0 1.25rem}
+
+/* Scene background — layered gradients + star field */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(85vw 70vh at 90% -5%, rgba(167,139,250,.20), transparent 60%),
+    radial-gradient(80vw 65vh at -10% 25%, rgba(192,132,252,.18), transparent 62%),
+    radial-gradient(65vw 60vh at 50% 120%, rgba(139,92,246,.14), transparent 60%);
+}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.35;filter:drop-shadow(0 0 6px rgba(203,182,255,.2));
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff 70%, transparent 30%),
+    radial-gradient(1px 1px at 40% 80%, #fff 70%, transparent 30%),
+    radial-gradient(1px 1px at 70% 50%, #fff 70%, transparent 30%),
+    radial-gradient(1px 1px at 85% 20%, #fff 70%, transparent 30%),
+    radial-gradient(1px 1px at 10% 70%, #fff 70%, transparent 30%);
+  background-repeat:repeat;
+  background-size: 160px 160px;
+}
+
+/* ===== Typography ===== */
+h1,h2{line-height:1.15;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,1rem+2.7vw,3rem);letter-spacing:.2px}
+h2{font-size:clamp(1.35rem,.9rem+1.25vw,2.05rem)}
+.muted{color:var(--muted)}
+
+/* Gradient name text (no HTML change) */
+.brand span:last-child, #about h1{
+  background:linear-gradient(90deg,#e9d5ff,#a78bfa,#c084fc);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* ===== Cards ===== */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.35rem;backdrop-filter:blur(14px);
+  box-shadow:0 10px 40px rgba(8,0,24,.45), 0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.card::after{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(135deg,rgba(167,139,250,.45),rgba(192,132,252,.25),transparent 60%);-webkit-mask:
+  linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+
+/* ===== Navbar ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(18,10,38,.65);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;gap:.65rem;align-items:center;font-weight:800}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff, var(--neon));box-shadow:0 0 18px var(--neon), 0 0 40px rgba(155,92,246,.35)}
+.links{display:flex;gap:1rem}
+.links a{position:relative;padding:.55rem .9rem;border-radius:.85rem;color:var(--muted);transition:color .2s, transform .2s}
+.links a:hover{color:#fff;transform:translateY(-1px)}
+.links a::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.35rem;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent, var(--accent), transparent);opacity:0;transform:translateY(4px);transition:opacity .2s, transform .2s}
+.links a:hover::after{opacity:1;transform:translateY(0)}
+.menu-btn{display:none;border:1px solid var(--line);background:rgba(42,30,84,.8);color:var(--text);padding:.5rem .85rem;border-radius:.9rem}
+
+/* ===== Sections ===== */
+section{padding:56px 0}
+section>h2{position:relative;display:inline-block;padding-right:84px}
+section>h2::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:74px;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+
+/* ===== ABOUT ===== */
+#about .wrap{display:grid;grid-template-columns:260px 1fr;gap:1.6rem;align-items:center}
+.avatar{position:relative;width:260px;height:260px;border-radius:26px;overflow:hidden}
+/* animated border glow */
+.avatar::before{content:"";position:absolute;inset:-2px;border-radius:28px;background:conic-gradient(from 0deg, #7c3aed, #c084fc, #a78bfa, #7c3aed);filter:saturate(120%);
+  animation:spin 8s linear infinite;z-index:0}
+.avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:24px}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin:.85rem 0}
+.badge{font-size:.9rem;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(44,34,84,.95),rgba(44,34,84,.7));border-radius:999px;padding:.32rem .8rem;color:var(--muted);box-shadow:0 6px 18px rgba(7,0,28,.45)}
+
+.cta{margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.08);background:rgba(44,34,84,.85);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:-120% -20%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(12deg);opacity:0}
+.btn:hover::after{animation:shine .9s ease}
+@keyframes shine{from{opacity:.0;transform:translateX(-40%) rotate(12deg)}50%{opacity:.9}to{opacity:0;transform:translateX(40%) rotate(12deg)}}
+.btn:hover{box-shadow:0 16px 32px rgba(7,0,28,.55)}
+.btn.primary{background:linear-gradient(135deg,var(--primary),#8b5cf6);border-color:transparent;color:#0b0616;font-weight:800;box-shadow:0 10px 28px rgba(139,92,246,.35)}
+
+/* ===== ACHIEVEMENTS ===== */
+.ach-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.ach{background:linear-gradient(180deg,rgba(26,18,52,.9),rgba(26,18,52,.65));border:1px solid var(--line);border-radius:18px;padding:1.1rem;transition:transform .16s ease, box-shadow .22s ease, border-color .22s ease;transform-style:preserve-3d}
+.ach:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 20px 40px rgba(7,0,28,.55);border-color:rgba(167,139,250,.28)}
+.ach h3{margin:.15rem 0 .35rem;font-size:1.08rem}
+
+/* ===== EDUCATION (timeline) ===== */
+.timeline{position:relative;margin-left:1rem;padding-left:.4rem}
+.timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#8b5cf6,#c084fc,#a78bfa)}
+.edu{position:relative;padding-left:2.2rem;margin:0 0 1.25rem}
+.edu::before{content:"";position:absolute;left:3px;top:.35rem;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff, #8b5cf6);box-shadow:0 0 18px rgba(168,85,247,.45)}
+.edu h3{margin:0 0 .15rem;font-size:1.06rem}
+.edu .meta{font-size:.95rem;color:var(--muted)}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.contact-item{background:linear-gradient(180deg,rgba(26,18,52,.9),rgba(26,18,52,.65));border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+
+/* ===== FOOTER ===== */
+footer{padding:34px 0;color:var(--muted);border-top:1px solid var(--line)}
+
+/* ===== Drawer (mobile menu) ===== */
+.drawer{display:none;background:rgba(13,7,24,.96);border-bottom:1px solid var(--line)}
+.drawer.open{display:block}
+.drawer .links{display:block;padding:.5rem 0}
+.drawer .links a{display:block;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+.drawer .links a:hover{background:rgba(167,139,250,.12);color:#fff}
+
+/* ===== Enhancements ===== */
+/* custom scrollbar (WebKit) */
+*::-webkit-scrollbar{height:10px;width:10px}
+*::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#c084fc);border-radius:10px}
+
+/* focus ring */
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+/* smooth transitions */
+*{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .16s ease}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* ===== Responsive ===== */
+@media (max-width:1040px){
+  #about .wrap{grid-template-columns:220px 1fr}
+  .avatar{width:220px;height:220px}
+}
+@media (max-width:860px){
+  .ach-list{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .links{display:none}
+  .menu-btn{display:inline-block}
+  #about .wrap{grid-template-columns:1fr}
+  .avatar{width:160px;height:160px;border-radius:22px}
+}

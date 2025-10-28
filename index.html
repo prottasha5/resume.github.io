@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motiur Rahman Sany — Portfolio</title>
+  <meta name="description" content="Portfolio website for Motiur Rahman Sany: About, Achievements, Education, Contact." />
+  <link rel="stylesheet" href="style.css?v=1.01">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#about" aria-label="Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Motiur Rahman Sany</span>
+      </a>
+      <div class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+    <div id="mobileMenu" class="drawer" role="navigation" aria-label="Mobile"></div>
+  </nav>
+
+  <!-- ABOUT (with photo + bio) -->
+  <section id="about" class="container">
+    <div class="card wrap">
+      <div class="avatar">
+        <img src="assets/photo1.jpg" alt="Motiur Rahman Sany profile photo" />
+      </div>
+      <div>
+        <h1>Hello, I'm Motiur Rahman Sany</h1>
+        <p class="muted">Cybersecurity Researcher • Web Penetration Tester • Engineering Student</p>
+        <p>
+          I’m interested in the cybersecurity field—particularly web application security assessments, threat modeling, and secure code reviews. I enjoy writing clean, reproducible reports and building small automations to speed up reconnaissance and testing.
+        </p>
+        <div class="badges">
+          <span class="badge">Bug Bounty</span>
+          <span class="badge">Threat Modeling</span>
+          <span class="badge">Python</span>
+          <span class="badge">CTF / HTB</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Contact Me</a>
+          <a class="btn" href="mailto:motiurrahman23@gmail.com">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/motiur-rahman-sany-405506272?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="container">
+    <h2>Achievements</h2>
+    <div class="ach-list">
+      <article class="ach">
+        <h3>CTF Participation (Onsite & Online)</h3>
+        <p class="muted">Participated in multiple capture-the-flag events—both onsite and online—focused on web exploitation and practical problem-solving.</p>
+      </article>
+      <article class="ach">
+        <h3>Security Writeups on Medium</h3>
+        <p class="muted">I publish security writeups on Medium, including step-by-step methodology, payloads, and remediation notes.</p>
+      </article>
+      <article class="ach">
+        <h3>Automation & Tooling</h3>
+        <p class="muted">Built Python utilities for recon and param fuzzing; published on GitHub with documentation.</p>
+      </article>
+      <article class="ach">
+        <h3>Web Security Labs Completed</h3>
+        <p class="muted">Hands-on practice across platforms like PortSwigger Web Security Academy and Hack The Box to strengthen fundamentals.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="container">
+    <h2>Education</h2>
+    <div class="card timeline">
+      <div class="edu">
+        <h3>B.Sc. in Computer Science & Engineering</h3>
+        <div class="meta">Rajshahi University of Engineering and Technology — 2022–2026 (expected)</div>
+        <p class="muted">Relevant coursework: Computer Networks, Cryptography, Secure Software Engineering, Operating Systems.</p>
+      </div>
+      <div class="edu">
+        <h3>Higher Secondary Certificate (HSC)</h3>
+        <div class="meta">Nawabganj Govt. College  — GPA 5.00</div>
+        <p class="muted">Science stream.</p>
+      </div>
+      <div class="edu">
+        <h3>Secondary School Certificate (SSC)</h3>
+        <div class="meta">Harimohan Govt. High School — GPA 5.00</div>
+        <p class="muted">Science stream.</p>
+      </div>
+      <div class="edu">
+        <h3>Professional Certifications (optional)</h3>
+        <div class="meta">e.g., eJPT / Security+ / PNPT — Year</div>
+        <p class="muted">Add any security certifications, badges, or notable trainings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h3>Email</h3>
+        <p><a href="mailto:mdmotiurrahmansany@gmail.com">mdmotiurrahmansany@gmail.com</a></p>
+      </div>
+      <div class="contact-item">
+        <h3>Links</h3>
+        <p>
+          <a href="https://www.linkedin.com/in/motiur-rahman-sany-405506272?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Motiur Rahman Sany. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Simple mobile menu (cloned links)
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('mobileMenu');
+    const links = document.querySelector('.links');
+    function refreshDrawer(){
+      drawer.className = 'drawer' + (drawer.classList.contains('open') ? ' open' : '');
+      drawer.innerHTML = links ? links.outerHTML : '';
+    }
+    refreshDrawer();
+    btn?.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
